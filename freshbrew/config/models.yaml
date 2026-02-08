@@ -1,0 +1,88 @@
+# FreshBrew Model Configuration
+# 
+# This file defines all supported LLM models for FreshBrew evaluation.
+# Each model specifies its API endpoint, pricing, and default parameters.
+#
+# API keys should be set via environment variables, not in this file.
+
+models:
+  # Google Gemini Models
+  gemini-2.5-flash:
+    provider: google
+    endpoint: https://generativelanguage.googleapis.com/v1beta
+    api_key_env: GOOGLE_API_KEY
+    max_tokens: 1048576
+    temperature: 0.2
+    input_price: 0.075  # USD per million tokens
+    output_price: 0.30
+
+  gemini-2.5-pro:
+    provider: google
+    endpoint: https://generativelanguage.googleapis.com/v1beta
+    api_key_env: GOOGLE_API_KEY
+    max_tokens: 1048576
+    temperature: 0.2
+    input_price: 1.25
+    output_price: 10.00
+
+  # OpenAI Models
+  gpt-4.1:
+    provider: openai
+    endpoint: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    max_tokens: 1047576
+    temperature: 0.2
+    input_price: 2.00
+    output_price: 8.00
+
+  gpt-4o:
+    provider: openai
+    endpoint: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    max_tokens: 131072
+    temperature: 0.2
+    input_price: 2.50
+    output_price: 10.00
+
+  o3-mini:
+    provider: openai
+    endpoint: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    max_tokens: 131072
+    temperature: 0.2
+    input_price: 1.10
+    output_price: 4.40
+
+  # Together.ai Hosted Models
+  deepseek-v3:
+    provider: together
+    endpoint: https://api.together.xyz/v1
+    api_key_env: TOGETHER_API_KEY
+    max_tokens: 65536
+    temperature: 0.2
+    input_price: 0.50
+    output_price: 1.50
+
+  qwen3:
+    provider: together
+    endpoint: https://api.together.xyz/v1
+    api_key_env: TOGETHER_API_KEY
+    max_tokens: 32768
+    temperature: 0.2
+    input_price: 0.30
+    output_price: 0.90
+
+  arcee-ai-coder-large:
+    provider: together
+    endpoint: https://api.together.xyz/v1
+    api_key_env: TOGETHER_API_KEY
+    max_tokens: 32768
+    temperature: 0.2
+    input_price: 0.40
+    output_price: 1.20
+
+# Default model for evaluations
+default_model: gemini-2.5-flash
+
+# Default model for LLM-as-judge failure classification
+judge_model: gemini-2.5-pro

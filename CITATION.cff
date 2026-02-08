@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "FreshBrew: AI Agent Benchmark for Java Code Migration"
+version: 1.0.0
+date-released: 2026-02-03
+url: "https://github.com/olaflaitinen/freshbrew"
+repository-code: "https://github.com/olaflaitinen/freshbrew"
+license: EUPL-1.2
+authors:
+  - family-names: "Imanov"
+    given-names: "Olaf Yunus Laitinen"
+    email: "olaf@freshbrew.dev"
+keywords:
+  - ai-benchmark
+  - java-migration
+  - code-agents
+  - llm-evaluation
+  - software-engineering
+abstract: >-
+  FreshBrew is a production-grade benchmark for evaluating AI agent 
+  capabilities on real-world Java code migration tasks. It provides 
+  a curated dataset of Maven-based Java repositories and a comprehensive 
+  evaluation framework for assessing agent performance on JDK 8 → 17/21 
+  migrations.

@@ -1,0 +1,66 @@
+# FreshBrew Dataset Configuration
+#
+# This file defines parameters for the dataset curation pipeline.
+# GitHub API token should be set via GITHUB_TOKEN environment variable.
+
+# GitHub API configuration
+github_token_env: GITHUB_TOKEN
+github_api_base: https://api.github.com
+rate_limit_buffer: 100  # Reserve this many requests
+requests_per_second: 5  # Self-imposed rate limit
+
+# Repository filtering criteria
+min_stars: 76  # Minimum star count (from paper methodology)
+min_coverage: 50.0  # Minimum test coverage percentage
+max_repositories: 0  # 0 = unlimited
+
+# Build system requirements
+require_maven: true
+require_pom_xml: true
+exclude_gradle: true
+
+# License filtering
+# Only include repositories with these permissive licenses
+license_whitelist:
+  - Apache-2.0
+  - MIT
+  - BSD-2-Clause
+  - BSD-3-Clause
+  - CC0-1.0
+  - LGPL-2.1-only
+  - LGPL-2.1-or-later
+  - LGPL-3.0-only
+  - LGPL-3.0-or-later
+  - ISC
+  - Unlicense
+  - 0BSD
+  - MPL-2.0
+
+# Repository age requirements
+min_commits: 10
+min_contributors: 1
+max_days_since_last_commit: 365  # Exclude stale repositories
+
+# Code quality requirements
+min_java_files: 5
+min_lines_of_code: 500
+require_tests: true
+min_test_files: 1
+
+# Caching configuration
+cache_ttl_days: 7
+cache_directory: cache/github
+
+# JDK verification settings
+jdk8_build_required: true
+jdk17_failure_required: true  # Must fail on JDK 17 to need migration
+
+# Output configuration
+output_format: jsonl
+output_file: dataset.jsonl
+include_dependency_tree: true
+include_code_metrics: true
+
+# Logging
+verbose_logging: false
+log_github_api_calls: false

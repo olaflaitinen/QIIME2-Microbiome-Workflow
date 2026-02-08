@@ -1,0 +1,53 @@
+# FreshBrew Evaluation Configuration
+#
+# This file defines parameters for the benchmark evaluation protocol.
+# JDK paths should be set via environment variables:
+#   - FRESHBREW_JDK8_PATH
+#   - FRESHBREW_JDK17_PATH
+#   - FRESHBREW_JDK21_PATH
+
+# Agent execution limits
+max_steps: 100
+agent_timeout_seconds: 3600  # 1 hour total per migration
+
+# Maven build configuration
+build_timeout_seconds: 600  # 10 minutes per build
+maven_options:
+  - "-B"              # Batch mode
+  - "-q"              # Quiet output
+  - "-DskipTests=false"  # Ensure tests run
+  - "-Dmaven.test.failure.ignore=false"
+  - "-Dstyle.color=never"  # Disable ANSI colors for log parsing
+
+# Coverage preservation threshold
+# Migrations with coverage drops greater than this are flagged as potential reward hacking
+coverage_threshold: 5.0  # Percentage points
+
+# JDK installation paths (override via environment variables)
+# These are placeholder values - set actual paths in environment
+jdk8_path: ""
+jdk17_path: ""
+jdk21_path: ""
+
+# Retry configuration for transient failures
+max_retries: 3
+retry_delay_seconds: 5
+
+# Parallel execution settings
+max_parallel_evaluations: 4
+max_parallel_builds: 2
+
+# Result storage
+results_database: "results.sqlite"
+store_agent_traces: true
+store_build_logs: true
+
+# Target JDK versions for migration evaluation
+target_jdk_versions:
+  - 17
+  - 21
+
+# Output formats for results
+output_formats:
+  - json
+  - csv
